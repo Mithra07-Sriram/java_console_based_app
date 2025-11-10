@@ -1,0 +1,102 @@
+1)
+public class ExpandedString {
+
+    public static String expandString(String S) {
+        StringBuilder result = new StringBuilder();
+        int[] firstOccurrence = new int[26]; // To store first occurrence positions of 'a' to 'z'
+
+        for (int i = 0; i < S.length(); i++) {
+            char ch = S.charAt(i);
+            int index = ch - 'a';
+
+            // Store first occurrence if not already stored
+            if (firstOccurrence[index] == 0) {
+                firstOccurrence[index] = i + 1; // 1-based index
+            }
+
+            // Add hyphen between blocks (except before the first character)
+            if (i > 0) {
+                result.append("-");
+            }
+
+            // Append the character repeatCount times
+            int repeatCount = firstOccurrence[index];
+            for (int j = 0; j < repeatCount; j++) {
+                result.append(ch);
+            }
+        }
+
+        return result.toString();
+    }
+
+    public static void main(String[] args) {
+        String input = "abcaba";
+        String output = expandString(input);
+        System.out.println(output);  // Output: a-bb-ccc-a-bb-a
+    }
+}
+
+
+2)
+
+import java.util.*;
+class Main{
+    public static void main(String args[])
+    {
+        Scanner sc=new Scanner(System.in);
+        int n=sc.nextInt();
+        int[] arr=new int[n];
+        for(int i=0;i<n;i++)
+        {
+            arr[i]=sc.nextInt();
+        }
+        int count=0,total=0;
+        for(int i=0;i<n;i++)
+        {
+            total+=arr[i];
+        }
+        int psum=0;
+        for(int i=0;i<n-1;i++)
+        {
+            psum+=arr[i];
+            int sufsum=total-psum;
+            if(Math.abs(psum-sufsum)%2==0)
+            {
+                count++;
+            }
+        }
+        System.out.println(count);
+    }
+}
+
+6)
+import java.util.*;
+class Main{
+    public static void main(String args[])
+    {
+        Scanner sc=new Scanner(System.in);
+        String a=sc.nextLine();
+        System.out.println(countper(a));
+    }
+    public static int factorial(int n)
+    {
+        int fact=1;
+        for(int i=2;i<=n;i++)
+        {
+            fact*=i;
+        }
+        return fact;
+    }
+    public static int countper(String s)
+    {
+        int cons=0;
+        for(char c:s.toCharArray())
+        {
+            if(!"AEIOUaeiou".contains(String.valueOf(c)))
+            {
+                cons++;
+            }
+        }
+        return factorial(cons);
+    }
+}
